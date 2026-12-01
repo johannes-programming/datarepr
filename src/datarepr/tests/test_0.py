@@ -1,17 +1,21 @@
 """Test the datarepr function."""
 
+from __future__ import annotations
+
 __all__: list[str] = ["TestDatareprFunction"]
 
 import enum
-import io
 import tomllib
 import unittest
-from collections.abc import Sequence
 from functools import cached_property
 from pathlib import Path
-from typing import Any, Self, cast
+from typing import TYPE_CHECKING, Any, Self, cast
 
 from datarepr.core import datarepr
+
+if TYPE_CHECKING:
+    import io
+    from collections import abc
 
 
 class Lazy(enum.Enum):
@@ -27,7 +31,7 @@ class Lazy(enum.Enum):
 
     @cached_property
     def test_0(self: Self, /) -> dict[str, Any]:
-        return cast(dict[str, Any], self.lazy.data["test_0"])
+        return cast("dict[str, Any]", self.lazy.data["test_0"])
 
 
 class TestDatareprFunction(unittest.TestCase):
@@ -38,7 +42,7 @@ class TestDatareprFunction(unittest.TestCase):
         name: str,
         /,
         *,
-        args: Sequence[Any],
+        args: abc.Sequence[Any],
         kwargs: Any = (),
         solution: str,
     ) -> None:
